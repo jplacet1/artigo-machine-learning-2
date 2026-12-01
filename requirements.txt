@@ -10,3 +10,5 @@ statsmodels
 matplotlib
 pytest
 kaggle
+six  # kaggle não declara essa dependência
+tabulate

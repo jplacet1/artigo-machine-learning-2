@@ -1,0 +1,180 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{booktabs}
+\usepackage{amsmath}
+
+\usepackage{xcolor}
+% Marcador para os valores que saem de results/resultados.md
+\newcommand{\todo}[1]{\textbf{\textcolor{red}{[#1]}}}
+% citação no texto; o sbc.bst gera [Autor Ano]
+\providecommand{\citeonline}[1]{\cite{#1}}
+
+\sloppy
+
+\title{Scores de anomalia não supervisionados como atributos para\\ ensembles otimizados na detecção de fraude\\ em cartão de crédito sob validação temporal}
+
+\author{Henrique Valença Bouwman\inst{1}, João Pedro Lins Lacet Dias\inst{1}}
+
+\address{CESAR School -- Recife, PE -- Brasil}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Credit card fraud detection is an extremely imbalanced problem (0.172\% of frauds in the ULB dataset), and many recent works report near-perfect results using random splits and oversampling applied before the train/test split, a form of data leakage. We evaluate, under a chronological 70/15/15 protocol without leakage, whether anomaly scores from an Isolation Forest and an autoencoder, trained only on legitimate training transactions, improve a stacking ensemble of XGBoost, LightGBM and Random Forest optimized with Bayesian search (Optuna). The proposal is compared with an ablation without the scores and with reimplementations of three reference works under the same protocol, using AUPRC and MCC, five seeds, paired bootstrap and McNemar's test. \todo{Resultado principal: AUPRC e MCC da proposta, e se a diferença foi significativa.} We also show that the leaky protocol inflates the metrics \todo{de X para Y}.
+\end{abstract}
+
+\begin{resumo}
+A detecção de fraude em cartão de crédito é um problema de desbalanceamento extremo (0,172\% de fraudes na base da ULB), e muitos trabalhos recentes relatam resultados quase perfeitos usando divisão aleatória e sobreamostragem aplicada antes da separação entre treino e teste, uma forma de vazamento de dados. Este trabalho avalia, sob um protocolo cronológico 70/15/15 sem vazamento, se scores de anomalia de um Isolation Forest e de um autoencoder, treinados apenas com transações legítimas do treino, melhoram um ensemble por \textit{stacking} de XGBoost, LightGBM e Random Forest otimizado por busca bayesiana (Optuna). A proposta é comparada a uma ablação sem os scores e a reimplementações de três trabalhos de referência no mesmo protocolo, com AUPRC e MCC, cinco sementes, \textit{bootstrap} pareado e teste de McNemar. \todo{Resultado principal: AUPRC e MCC da proposta, e se a diferença foi significativa.} Mostra-se ainda que o protocolo com vazamento infla as métricas \todo{de X para Y}.
+\end{resumo}
+
+\section{Introdução}
+
+A fraude em cartão de crédito é um problema de classificação com desbalanceamento extremo: na base pública mais usada na área, da Universidade Livre de Bruxelas (ULB), só 0,172\% das transações são fraudes \cite{dalpozzolo2015}. Nesse cenário, um modelo que classifica tudo como legítimo já tem 99,8\% de acurácia, de modo que acurácia e até ROC-AUC dizem pouco sobre a utilidade real do modelo \cite{saito2015}. Além disso, os dados formam uma série temporal: o modelo é treinado com transações passadas e precisa funcionar nas futuras, quando o padrão das fraudes pode ter mudado.
+
+O problema que motiva este trabalho é metodológico. Parte relevante dos trabalhos recentes relata resultados quase perfeitos (acurácia acima de 99,9\% e F1 próximo de 100\%) usando divisão aleatória e aplicando SMOTE ou subamostragem na base inteira antes de separar treino e teste. \citeonline{hayat2025} mostram que, com esse vazamento de dados, até uma rede sem camada oculta passa de 93\% de \textit{recall}: o número reflete o erro de protocolo, não a qualidade do modelo. Com o protocolo corrigido, os resultados caem para valores realistas, como o MCC de 0,806 de \citeonline{zuberi2026}.
+
+Ao mesmo tempo, abordagens híbridas que combinam detectores de anomalia não supervisionados com classificadores supervisionados vêm mostrando ganhos \cite{shanaa2025}, mas foram avaliadas sem protocolo temporal explícito e combinam os modelos só no nível da pontuação final. Não está claro se esse ganho se mantém sob uma avaliação correta.
+
+Este trabalho tem como objetivo testar a hipótese de que, sob um protocolo temporal e sem vazamento, adicionar os scores de anomalia de um Isolation Forest e de um autoencoder como atributos de um ensemble de \textit{boosting} e \textit{bagging} otimizado por busca bayesiana aumenta a AUPRC e o MCC no teste em relação (i) ao mesmo ensemble sem os scores e (ii) às abordagens dos artigos de referência reproduzidas no mesmo protocolo. Como objetivo secundário, mede-se quanto as métricas são infladas pelo protocolo com vazamento. O trabalho aplica três áreas da ementa: \textit{ensemble learning}, aprendizado não supervisionado e otimização de modelos. O código é aberto\footnote{\url{https://github.com/jplacet1/artigo-machine-learning-2}}.
+
+\section{Trabalhos Relacionados}
+
+A literatura recente pode ser organizada em três linhas. A primeira busca desempenho com modelos mais complexos ou ensembles. \citeonline{taha2020} otimizaram por busca bayesiana os hiperparâmetros de um LightGBM, mostrando que o ajuste sistemático importa em bases desbalanceadas. \citeonline{bakhtiari2023} combinaram LightGBM e LiteMORT por média ponderada na base IEEE-CIS, com ganhos sobre os modelos individuais. \citeonline{khalid2024} propuseram um ensemble por votação de SVM, KNN, Random Forest, \textit{Bagging} e \textit{Boosting}, com SMOTE e subamostragem, relatando 99,96\% de acurácia e precisão, \textit{recall} e F1 de 100\%. Porém, o balanceamento é aplicado na base inteira antes da divisão 80/20, o que coloca no teste amostras sintéticas geradas a partir do treino. Essa linha indica que ensembles de árvores são a escolha natural para dados tabulares, o que é sustentado por \citeonline{grinsztajn2022}.
+
+A segunda linha é crítica e trata da validade dos resultados. \citeonline{hayat2025} revisam 20 trabalhos e apontam quatro problemas recorrentes: vazamento por pré-processamento antes da divisão, falta de detalhes para reprodução, ausência de validação temporal e foco no \textit{recall} sem olhar a precisão. \citeonline{kabane2024} discute como o momento do \textit{resampling} afeta o XGBoost nessa base. \citeonline{saito2015} mostram que, em bases desbalanceadas, a curva Precisão--Recall (e a AUPRC) é mais informativa do que a ROC. \citeonline{zuberi2026} aplicam essas recomendações: divisão cronológica 70/15/15, pré-processamento, seleção de atributos por SHAP e sobreamostragem ajustados só no treino, e medição de \textit{drift} com PSI, Kolmogorov--Smirnov e Jensen--Shannon. O melhor resultado (MCC de 0,806, ROC-AUC de 0,970) vem de um \textit{soft voting}, mas o trabalho não explora sinais não supervisionados.
+
+A terceira linha combina aprendizado supervisionado e não supervisionado. Detectores como o Isolation Forest \cite{liu2008} e o autoencoder dispensam rótulos e identificam transações fora do padrão. \citeonline{shanaa2025} propõem o \textit{framework} XRAI, que combina autoencoder e Isolation Forest com XGBoost e Random Forest por uma pontuação ponderada, com BorderlineSMOTE só no treino, e relatam F1 e MCC de 0,941. A divisão treino/teste não é explicitada, não há validação temporal, a fusão é feita só na pontuação final e a AUPRC não é relatada.
+
+Juntando as três linhas, aparece a lacuna que este trabalho ocupa: os trabalhos com protocolo rigoroso não exploram scores de anomalia, e os trabalhos híbridos não usam protocolo temporal sem vazamento. A Tabela~\ref{tab:baselines} resume os três trabalhos de referência.
+
+\begin{table}[ht]
+\centering
+\caption{Trabalhos de referência (todos na base ULB).}
+\label{tab:baselines}
+\small
+\begin{tabular}{p{2.6cm}p{5.2cm}p{5.2cm}}
+\toprule
+Trabalho & Contribuição & Lacuna \\
+\midrule
+\citeonline{khalid2024} & Voting de SVM, KNN, RF, Bagging e Boosting com SMOTE; métricas próximas de 100\% & SMOTE antes da divisão (vazamento); divisão aleatória; sem sinais não supervisionados nem otimização \\
+\citeonline{shanaa2025} & Fusão ponderada de autoencoder, Isolation Forest, XGBoost e RF (XRAI); MCC 0,941 & Sem validação temporal; fusão só tardia; sem AUPRC \\
+\citeonline{zuberi2026} & Protocolo cronológico sem vazamento; soft voting com MCC 0,806 & Sem scores de anomalia como atributos \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Metodologia}
+
+A Figura~\ref{fig:arquitetura} resume o \textit{pipeline}. Todo o código está no repositório, com sementes fixas; as decisões de implementação estão documentadas em \texttt{docs/decisoes.md}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.85\textwidth]{figuras/arquitetura.png}
+\caption{Arquitetura metodológica proposta. Fonte: elaborado pelos autores.}
+\label{fig:arquitetura}
+\end{figure}
+
+\subsection{Base de dados e protocolo}
+
+Usou-se a base \textit{Credit Card Fraud Detection} (ULB/Worldline), disponível no Kaggle: 284.807 transações de cartões europeus em dois dias de setembro de 2013, com 492 fraudes (0,172\%). Os atributos são V1 a V28 (componentes de PCA anonimizados), \texttt{Time} (segundos desde a primeira transação), \texttt{Amount} e o rótulo \texttt{Class}.
+
+As transações foram ordenadas por \texttt{Time} e divididas em blocos contíguos de treino (70\%), validação (15\%) e teste (15\%), como em \citeonline{zuberi2026}. A Tabela~\ref{tab:split} mostra a divisão. A taxa de fraude cai ao longo do tempo, um primeiro sinal de \textit{drift}. O conjunto de teste foi usado uma única vez, ao final.
+
+\begin{table}[ht]
+\centering
+\caption{Divisão cronológica da base.}
+\label{tab:split}
+\begin{tabular}{lrrr}
+\toprule
+Conjunto & Transações & Fraudes & Taxa \\
+\midrule
+Treino & 199.364 & 384 & 0,193\% \\
+Validação & 42.721 & 56 & 0,131\% \\
+Teste & 42.722 & 52 & 0,122\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Pré-processamento: \texttt{Amount} foi escalado com RobustScaler e \texttt{Time} foi convertido em hora do dia, ambos ajustados só no treino. \texttt{Time} bruto foi descartado, pois no protocolo temporal o teste sempre tem valores maiores que o treino.
+
+\subsection{Scores de anomalia como atributos}
+
+Um Isolation Forest (200 árvores) e um autoencoder denso simétrico (30--16--8--16--30, ReLU, Adam, 20 épocas, erro quadrático médio) foram treinados apenas com as transações legítimas do treino, sobre atributos padronizados. O score do Isolation Forest é o negativo do \texttt{score\_samples} (maior = mais anômalo), e o do autoencoder é o erro de reconstrução. Os dois scores entram como colunas novas na matriz do ensemble (\textit{feature augmentation}).
+
+Para o próprio treino, os scores foram calculados por \textit{cross-fitting}: o treino foi dividido em cinco blocos contíguos, e cada bloco foi pontuado por um detector ajustado nas legítimas dos outros quatro. Sem esse cuidado, as legítimas do treino teriam erro de reconstrução artificialmente baixo, e o ensemble aprenderia uma relação que não vale no teste. Validação e teste são pontuados pelo detector ajustado em todas as legítimas do treino.
+
+\subsection{Ensemble e otimização}
+
+XGBoost, LightGBM e Random Forest foram combinados por \textit{stacking} \cite{wolpert1992}, com regressão logística sobre o logit das probabilidades como meta-modelo. As predições fora da amostra que treinam o meta-modelo vêm de um \texttt{TimeSeriesSplit} de três blocos, de modo que cada modelo base só vê o passado do bloco que prevê. O desbalanceamento foi tratado por peso de classe (\texttt{scale\_pos\_weight} e \texttt{class\_weight}). Como comparação, avaliou-se também a variante com SMOTE aplicado só dentro dos blocos de treino.
+
+Os hiperparâmetros de cada modelo base, incluindo o peso da classe fraude, foram otimizados com Optuna \cite{akiba2019} (amostrador TPE, \textit{pruning} pela mediana), maximizando a AUPRC média em um \texttt{TimeSeriesSplit} de cinco \textit{folds} dentro do treino, com 25 \textit{trials} e limite de 15 minutos por modelo. A otimização foi feita separadamente para a matriz com e sem os scores, para que a ablação seja justa. O limiar de decisão foi escolhido na validação, maximizando o MCC.
+
+\subsection{Baselines}
+
+Os três trabalhos de referência foram reimplementados no mesmo protocolo, com limiar escolhido na validação: (i) \citeonline{khalid2024}: \textit{soft voting} de SVM, KNN, Random Forest, \textit{Bagging} e AdaBoost com SMOTE no treino; (ii) \citeonline{shanaa2025}: fusão ponderada de XGBoost, Random Forest e dos scores de anomalia normalizados, com BorderlineSMOTE no treino e pesos calibrados na validação; (iii) \citeonline{zuberi2026}: SMOTE no treino e \textit{soft voting} de Random Forest, XGBoost e LightGBM.
+
+Para o objetivo secundário, reproduziu-se o protocolo com vazamento (pré-processamento e balanceamento na base inteira, seguidos de divisão aleatória 80/20 e limiar 0,5) com o ensemble de Khalid e com o XGBoost otimizado.
+
+\subsection{Avaliação}
+
+A métrica principal é a AUPRC. São relatados também MCC, F1 e F2 da classe fraude, precisão, \textit{recall} e ROC-AUC (só para comparação com a literatura). Cada configuração foi treinada com cinco sementes (42 a 46), com média e desvio padrão. A diferença de AUPRC e de MCC entre a proposta e cada alternativa foi estimada por \textit{bootstrap} pareado com 1.000 reamostragens do teste, usando as mesmas reamostragens para os dois modelos e a média da diferença entre sementes. As predições foram comparadas pelo teste de McNemar. A hipótese é considerada confirmada se o intervalo de confiança de 95\% da diferença não contém zero.
+
+\section{Resultados e Discussão}
+
+\todo{Preencher a partir de results/resultados.md: Tabela~\ref{tab:metricas}, Tabela~\ref{tab:comparacoes}, Tabela~\ref{tab:vazamento} e Figura~\ref{fig:pr}.}
+
+\begin{table}[ht]
+\centering
+\caption{Métricas no teste (média $\pm$ desvio padrão em cinco sementes).}
+\label{tab:metricas}
+\small
+\todo{tabela}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Diferença da proposta para cada alternativa (\textit{bootstrap} pareado, IC 95\%) e teste de McNemar.}
+\label{tab:comparacoes}
+\small
+\todo{tabela}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Efeito do protocolo com vazamento.}
+\label{tab:vazamento}
+\small
+\todo{tabela}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.7\textwidth]{figuras/curvas_pr.png}
+\caption{Curvas Precisão--Recall no teste (semente 42).}
+\label{fig:pr}
+\end{figure}
+
+\subsection{Limitações}
+
+O teste tem apenas 52 fraudes, o que torna os intervalos de confiança largos. Por restrição de tempo e de hardware (apenas CPU), os hiperparâmetros dos detectores de anomalia não foram otimizados, o espaço de busca do Random Forest foi restringido e a otimização usou uma única semente. Os baselines são reimplementações aproximadas: no de Khalid, as transações legítimas foram subamostradas antes do SMOTE porque SVM e KNN não escalam para 200 mil linhas em CPU; no de Zuberi, não se reproduziu a seleção de atributos por SHAP. A base cobre apenas dois dias, o que limita a análise de \textit{drift}.
+
+\section{Conclusão e Trabalhos Futuros}
+
+\todo{Hipótese validada ou não; ganho dos scores; tamanho da inflação pelo vazamento.}
+
+Como trabalhos futuros, sugere-se otimizar os detectores de anomalia junto com o ensemble, avaliar em bases com período mais longo (como a IEEE-CIS) para medir o efeito do \textit{drift}, e testar outros detectores não supervisionados como atributos.
+
+\section*{Declaração de Uso de Inteligência Artificial}
+
+O registro completo dos \textit{prompts} usados, das respostas obtidas e de como influenciaram o código e o texto está no repositório, em \texttt{docs/declaracao-ia.md}.
+
+\bibliographystyle{sbc}
+\bibliography{referencias}
+
+\end{document}
