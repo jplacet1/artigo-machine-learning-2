@@ -19,7 +19,7 @@ Dupla: Henrique Valença Bouwman e João Pedro Lins Lacet Dias (CESAR School). A
 ## Estado em 01/12/2026, 18h30
 
 - Otimização (Optuna) concluída: `results/params.json`.
-- Etapa final **interrompida** (o PC do laboratório foi desligado; nada está rodando lá). 6 configurações × 5 sementes (42–46), predições em `results/preds/<config>_s<semente>.npz`:
+- Etapa final **retomada no PC do laboratório às 18h35** (faz push a cada 10 min e ao terminar, com `results/resultados.md`). Antes de rodar qualquer coisa em outra máquina, dê `git pull` e veja se chegaram commits "results: sincronização automática" nos últimos 15 min: se sim, o laboratório ainda está rodando e você não deve rodar a etapa final. Estado quando foi retomada: 6 configurações × 5 sementes (42–46), predições em `results/preds/<config>_s<semente>.npz`:
   - semente 42: completa (6/6);
   - semente 43: faltam `shanaa` e `khalid`;
   - sementes 44, 45 e 46: faltam todas.

@@ -16,3 +16,4 @@
   warnings.warn(
 /home/j1/Documentos/projetos/artigo-machine-learning-2/.venv/lib/python3.12/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 3 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_113217_a79712c1d13e4041875172c83e27dc55_2fe4589fa3064bff92e5093e6697d3b1': 1, '/dev/shm/joblib_memmapping_folder_113217_372717a1889748c2bc8e0b663c5bc069_22d9fb1037dc42cf9b3a2bf27328c5a7': 1, '/dev/shm/joblib_memmapping_folder_113217_2dd9589f5a4f4ef4b06895022dc7e770_1b44e90a3d8343d1bc301777e3a5ec43': 1}
   warnings.warn(
+== semente 43: scores de anomalia
