@@ -42,7 +42,7 @@ uv pip install --python .venv/bin/python -r requirements.txt
 Depois, conforme o que já existir em `results/`:
 
 1. **Faltam predições** (menos de 30 arquivos `.npz` em `results/preds/`):
-   `.venv/bin/python -u -m src.run final --seeds 5 > results/log_final.txt 2>&1`
+   `.venv/bin/python -u -m src.run final --seeds 5 >> results/log_final.txt 2>&1`
    A etapa pula o que já existe e retoma de onde parou. Sem tempo, `--seeds 3` é aceitável, desde que declarado em `docs/decisoes.md` e no artigo.
 2. **Gerar tabelas e figura:** `.venv/bin/python -m src.run report` produz `results/resultados.md`, os CSVs e `results/curvas_pr.png`.
 3. **Fechar o artigo** (`artigo/main.tex`):
