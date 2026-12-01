@@ -1,0 +1,74 @@
+{
+  "sem_scores": {
+    "xgb": {
+      "peso": 18.028270699591946,
+      "n_estimators": 481,
+      "max_depth": 10,
+      "learning_rate": 0.16060504817950094,
+      "subsample": 0.5185506317067194,
+      "colsample_bytree": 0.5745342883670879,
+      "min_child_weight": 1.2730413071222204
+    },
+    "_xgb_cv_auprc": 0.7967821386967928,
+    "_xgb_trials": 23,
+    "rf": {
+      "peso": 30.343254586645887,
+      "n_estimators": 293,
+      "max_depth": 15,
+      "min_samples_leaf": 15,
+      "max_features": 0.24043116501838094,
+      "max_samples": 0.5
+    },
+    "_rf_cv_auprc": 0.7762893867691181,
+    "_rf_trials": 18,
+    "lgbm": {
+      "peso": 6.696670593464952,
+      "n_estimators": 362,
+      "num_leaves": 26,
+      "learning_rate": 0.02692655251486473,
+      "subsample": 0.8059264473611898,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.569746930326021,
+      "min_child_samples": 23,
+      "reg_lambda": 0.029204338471814112
+    },
+    "_lgbm_cv_auprc": 0.775462941922115,
+    "_lgbm_trials": 13
+  },
+  "com_scores": {
+    "xgb": {
+      "peso": 18.02827069959194,
+      "n_estimators": 485,
+      "max_depth": 10,
+      "learning_rate": 0.16060504817950097,
+      "subsample": 0.5193465625489604,
+      "colsample_bytree": 0.5607855802862352,
+      "min_child_weight": 1.5649503644544396
+    },
+    "_xgb_cv_auprc": 0.7980699811518785,
+    "_xgb_trials": 25,
+    "lgbm": {
+      "peso": 4.403845285108868,
+      "n_estimators": 402,
+      "num_leaves": 60,
+      "learning_rate": 0.07081406452907286,
+      "subsample": 0.7728332423209565,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.6297772683072295,
+      "min_child_samples": 33,
+      "reg_lambda": 0.519669182412967
+    },
+    "_lgbm_cv_auprc": 0.7932331719075418,
+    "_lgbm_trials": 25,
+    "rf": {
+      "peso": 24.756526701694586,
+      "n_estimators": 124,
+      "max_depth": 12,
+      "min_samples_leaf": 20,
+      "max_features": 0.4889356152399033,
+      "max_samples": 0.5
+    },
+    "_rf_cv_auprc": 0.7757429158331159,
+    "_rf_trials": 19
+  }
+}

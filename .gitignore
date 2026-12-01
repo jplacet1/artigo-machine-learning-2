@@ -12,5 +12,4 @@ artigo/*.out
 artigo/*.bbl
 artigo/*.blg
 artigo/*.synctex.gz
-results/preds/
 results/log_*.txt

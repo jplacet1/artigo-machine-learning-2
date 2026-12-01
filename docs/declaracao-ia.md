@@ -14,4 +14,8 @@ O registro da fase de planejamento (prompts 1 a 6, Claude no modo Cowork) está 
 | 10 | 01/12/2026 | Claude Code (Anthropic) | “como começar a fazer esse projeto e artigo cientifico?” | A IA sugeriu a ordem de execução (protocolo e baselines antes da proposta), a estrutura de pastas e a divisão de trabalho. A dupla adotou o plano registrado em [`plano.md`](plano.md). |
 | 11 | 01/12/2026 | Claude Code (Anthropic) | “beleza, coloque esse passo a passo no repo, tambem crie o esqueleto do repositorio” | Criação de `docs/plano.md`, da estrutura `src/`, `tests/`, `notebooks/`, `artigo/`, de `requirements.txt` e da implementação e teste de `src/split.py` (divisão cronológica 70/15/15). |
 
+| 12 | 01/12/2026 | Claude Code (Anthropic) | “uma pergunta: eh possivel terminar ainda hoje?” | A IA estimou o tempo e propôs cortes de escopo (menos trials no Optuna, subamostragem no baseline de Khalid). A dupla aceitou os cortes, registrados em [`decisoes.md`](decisoes.md). |
+| 13 | 01/12/2026 | Claude Code (Anthropic) | “pode começar, kaggle ta configurado e nao tem GPU” | A IA implementou o pipeline (`src/`): scores de anomalia com cross-fitting, stacking temporal, Optuna, baselines, avaliação com bootstrap e McNemar, e o rascunho do artigo em `artigo/main.tex`. As decisões e desvios estão em [`decisoes.md`](decisoes.md) e precisam ser revisadas e defendidas pela dupla. |
+| 14 | 01/12/2026 | Claude Code (Anthropic) | “se eu precisar sair antes, tem como fazer uma skill no repositorio ou uma documentação pra eu mandar o claude continuar no pc de casa?” | Criação do `CLAUDE.md` com o estado do projeto e as instruções para continuar em outra máquina. |
+
 <!-- Adicionar uma linha por prompt. Na última coluna, justificar o que foi aceito, alterado ou descartado. -->
