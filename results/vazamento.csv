@@ -1,0 +1,5 @@
+Cenário,AUPRC,MCC,F1,F2,Precisao,Recall,ROC_AUC
+"Khalid — split aleatório, SMOTE antes",1.000,0.985,0.993,0.993,0.991,0.994,1.000
+Khalid — protocolo temporal,0.752,0.809,0.795,0.717,0.972,0.673,0.969
+"XGBoost — split aleatório, SMOTE antes",1.000,1.000,1.000,1.000,1.000,1.000,1.000
+XGBoost — protocolo temporal,0.766,0.799,0.791,0.729,0.923,0.692,0.961

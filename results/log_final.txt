@@ -47,3 +47,10 @@
    shanaa          AUPRC=0.7771 MCC=0.8550
 /home/j1/Documentos/projetos/artigo-machine-learning-2/.venv/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
   warnings.warn(
+   khalid          AUPRC=0.7590 MCC=0.7399
+== cenário com vazamento
+/home/j1/Documentos/projetos/artigo-machine-learning-2/.venv/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+   khalid_vazado   AUPRC=0.9998 MCC=0.9853
+   xgb_vazado      AUPRC=1.0000 MCC=0.9996
+   xgb_temporal    AUPRC=0.7657 MCC=0.7992

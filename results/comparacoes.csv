@@ -1,0 +1,6 @@
+Proposta vs.,ΔAUPRC [IC 95%],ΔMCC [IC 95%],AUPRC significativo,MCC significativo,McNemar p
+Ablação: stacking sem scores,"-0.003 [-0.010, +0.002]","+0.001 [-0.008, +0.012]",não,não,0.375
+Proposta com SMOTE nos folds,"-0.000 [-0.018, +0.014]","+0.057 [+0.027, +0.092]",não,sim,0.022
+Zuberi et al. (2026),"-0.008 [-0.032, +0.012]","+0.008 [-0.031, +0.041]",não,não,1.000
+Shanaa e Abdallah (2025),"-0.016 [-0.040, +0.004]","-0.025 [-0.051, -0.007]",não,sim,1.000
+Khalid et al. (2024),"+0.006 [-0.033, +0.049]","+0.045 [-0.008, +0.101]",não,não,1.000
