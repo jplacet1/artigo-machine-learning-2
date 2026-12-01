@@ -16,13 +16,17 @@ Dupla: Henrique Valença Bouwman e João Pedro Lins Lacet Dias (CESAR School). A
 3. Não mude o protocolo (divisão cronológica 70/15/15 em `data/splits.npz`, pré-processamento só no treino). Qualquer desvio novo vai para `docs/decisoes.md`.
 4. Rode uma coisa pesada de cada vez: processos paralelos disputam a CPU e o LightGBM fica até 100x mais lento.
 
-## Estado em 01/12/2026, 17h
+## Estado em 01/12/2026, 18h30
 
 - Otimização (Optuna) concluída: `results/params.json`.
-- Etapa final em andamento: 6 configurações × 5 sementes (42–46). Predições salvas em `results/preds/<config>_s<semente>.npz`. Cada semente leva ~23 min em CPU de 12 núcleos.
-- Depois da etapa final, roda sozinho o cenário com vazamento (`results/vazamento.json`).
-- O PC do laboratório faz commit e push de `results/` a cada 10 min enquanto roda. Rode `git pull` para ver o estado mais recente.
-- Prévia (semente 42): todos os modelos entre 0,75 e 0,77 de AUPRC no teste. A proposta não superou os baselines; a hipótese provavelmente não se confirma.
+- Etapa final **interrompida** (o PC do laboratório foi desligado; nada está rodando lá). 6 configurações × 5 sementes (42–46), predições em `results/preds/<config>_s<semente>.npz`:
+  - semente 42: completa (6/6);
+  - semente 43: faltam `shanaa` e `khalid`;
+  - sementes 44, 45 e 46: faltam todas.
+  - Cada semente leva ~23 min em CPU de 12 núcleos. Depois das sementes, a mesma etapa roda o cenário com vazamento (`results/vazamento.json`, ~10 min).
+- **Próximo passo:** rodar a etapa final (item 1 abaixo); ela pula o que já existe.
+- Log das sementes já rodadas: `results/log_final.txt`.
+- Prévia (sementes 42–43): todos os modelos entre 0,75 e 0,77 de AUPRC no teste. A proposta não superou a ablação nem os baselines; a hipótese provavelmente não se confirma.
 
 ## Como continuar em outra máquina
 
@@ -37,7 +41,7 @@ uv pip install --python .venv/bin/python -r requirements.txt
 
 Depois, conforme o que já existir em `results/`:
 
-1. **Faltam predições** (menos de 30 arquivos `.npz` em `results/preds/`, sem contar `y_teste.npy`): só rode isto se o PC do laboratório **não** estiver mais rodando, para não duplicar trabalho:
+1. **Faltam predições** (menos de 30 arquivos `.npz` em `results/preds/`):
    `.venv/bin/python -u -m src.run final --seeds 5 > results/log_final.txt 2>&1`
    A etapa pula o que já existe e retoma de onde parou. Sem tempo, `--seeds 3` é aceitável, desde que declarado em `docs/decisoes.md` e no artigo.
 2. **Gerar tabelas e figura:** `.venv/bin/python -m src.run report` produz `results/resultados.md`, os CSVs e `results/curvas_pr.png`.

@@ -1,0 +1,138 @@
+== sem_scores / xgb
+  [xgb] trial  0 COMPLETE AUPRC=0.7947 melhor=0.7947
+  [xgb] trial  1 COMPLETE AUPRC=0.7394 melhor=0.7947
+  [xgb] trial  2 COMPLETE AUPRC=0.7920 melhor=0.7947
+  [xgb] trial  3 COMPLETE AUPRC=0.7895 melhor=0.7947
+  [xgb] trial  4 COMPLETE AUPRC=0.7815 melhor=0.7947
+  [xgb] trial  5 PRUNED   AUPRC=0.8363 melhor=0.7947
+  [xgb] trial  6 PRUNED   AUPRC=0.8344 melhor=0.7947
+  [xgb] trial  7 PRUNED   AUPRC=0.8403 melhor=0.7947
+  [xgb] trial  8 PRUNED   AUPRC=0.8383 melhor=0.7947
+  [xgb] trial  9 COMPLETE AUPRC=0.7774 melhor=0.7947
+  [xgb] trial 10 COMPLETE AUPRC=0.7940 melhor=0.7947
+  [xgb] trial 11 COMPLETE AUPRC=0.7968 melhor=0.7968
+  [xgb] trial 12 PRUNED   AUPRC=0.8419 melhor=0.7968
+  [xgb] trial 13 COMPLETE AUPRC=0.7962 melhor=0.7968
+  [xgb] trial 14 PRUNED   AUPRC=0.8362 melhor=0.7968
+  [xgb] trial 15 PRUNED   AUPRC=0.8269 melhor=0.7968
+  [xgb] trial 16 PRUNED   AUPRC=0.8388 melhor=0.7968
+  [xgb] trial 17 PRUNED   AUPRC=0.8392 melhor=0.7968
+  [xgb] trial 18 PRUNED   AUPRC=0.8418 melhor=0.7968
+  [xgb] trial 19 COMPLETE AUPRC=0.7906 melhor=0.7968
+  [xgb] trial 20 COMPLETE AUPRC=0.7918 melhor=0.7968
+  [xgb] trial 21 PRUNED   AUPRC=0.8418 melhor=0.7968
+  [xgb] trial 22 COMPLETE AUPRC=0.7918 melhor=0.7968
+   xgb: AUPRC CV=0.7968 em 23 trials (1009s)
+== sem_scores / lgbm
+  [lgbm] trial  0 COMPLETE AUPRC=0.7528 melhor=0.7528
+   lgbm: AUPRC CV=0.7528 em 1 trials (1516s)
+== sem_scores / rf
+  [rf] trial  0 COMPLETE AUPRC=0.7705 melhor=0.7705
+  [rf] trial  1 COMPLETE AUPRC=0.7627 melhor=0.7705
+  [rf] trial  2 COMPLETE AUPRC=0.7608 melhor=0.7705
+  [rf] trial  3 COMPLETE AUPRC=0.7585 melhor=0.7705
+  [rf] trial  4 COMPLETE AUPRC=0.7721 melhor=0.7721
+  [rf] trial  5 PRUNED   AUPRC=0.8188 melhor=0.7721
+  [rf] trial  6 COMPLETE AUPRC=0.7656 melhor=0.7721
+  [rf] trial  7 PRUNED   AUPRC=0.8368 melhor=0.7721
+  [rf] trial  8 COMPLETE AUPRC=0.7481 melhor=0.7721
+  [rf] trial  9 PRUNED   AUPRC=0.8336 melhor=0.7721
+  [rf] trial 10 COMPLETE AUPRC=0.7644 melhor=0.7721
+  [rf] trial 11 COMPLETE AUPRC=0.7763 melhor=0.7763
+  [rf] trial 12 PRUNED   AUPRC=0.8368 melhor=0.7763
+  [rf] trial 13 COMPLETE AUPRC=0.7698 melhor=0.7763
+  [rf] trial 14 COMPLETE AUPRC=0.7656 melhor=0.7763
+  [rf] trial 15 COMPLETE AUPRC=0.7712 melhor=0.7763
+  [rf] trial 16 PRUNED   AUPRC=0.8438 melhor=0.7763
+  [rf] trial 17 COMPLETE AUPRC=0.7693 melhor=0.7763
+   rf: AUPRC CV=0.7763 em 18 trials (924s)
+== com_scores / xgb
+  [xgb] trial  0 COMPLETE AUPRC=0.7914 melhor=0.7914
+  [xgb] trial  1 COMPLETE AUPRC=0.7375 melhor=0.7914
+  [xgb] trial  2 COMPLETE AUPRC=0.7914 melhor=0.7914
+  [xgb] trial  3 COMPLETE AUPRC=0.7823 melhor=0.7914
+  [xgb] trial  4 COMPLETE AUPRC=0.7809 melhor=0.7914
+  [xgb] trial  5 PRUNED   AUPRC=0.8437 melhor=0.7914
+  [xgb] trial  6 PRUNED   AUPRC=0.8314 melhor=0.7914
+  [xgb] trial  7 PRUNED   AUPRC=0.8429 melhor=0.7914
+  [xgb] trial  8 PRUNED   AUPRC=0.8388 melhor=0.7914
+  [xgb] trial  9 PRUNED   AUPRC=0.8406 melhor=0.7914
+  [xgb] trial 10 PRUNED   AUPRC=0.8388 melhor=0.7914
+  [xgb] trial 11 COMPLETE AUPRC=0.7981 melhor=0.7981
+  [xgb] trial 12 PRUNED   AUPRC=0.8422 melhor=0.7981
+  [xgb] trial 13 PRUNED   AUPRC=0.8434 melhor=0.7981
+  [xgb] trial 14 PRUNED   AUPRC=0.8365 melhor=0.7981
+  [xgb] trial 15 PRUNED   AUPRC=0.8443 melhor=0.7981
+  [xgb] trial 16 COMPLETE AUPRC=0.7901 melhor=0.7981
+  [xgb] trial 17 PRUNED   AUPRC=0.8350 melhor=0.7981
+  [xgb] trial 18 COMPLETE AUPRC=0.7944 melhor=0.7981
+  [xgb] trial 19 PRUNED   AUPRC=0.8405 melhor=0.7981
+  [xgb] trial 20 COMPLETE AUPRC=0.7950 melhor=0.7981
+  [xgb] trial 21 COMPLETE AUPRC=0.7951 melhor=0.7981
+  [xgb] trial 22 COMPLETE AUPRC=0.7957 melhor=0.7981
+  [xgb] trial 23 COMPLETE AUPRC=0.7954 melhor=0.7981
+  [xgb] trial 24 COMPLETE AUPRC=0.7966 melhor=0.7981
+   xgb: AUPRC CV=0.7981 em 25 trials (260s)
+== com_scores / lgbm
+  [lgbm] trial  0 COMPLETE AUPRC=0.7723 melhor=0.7723
+  [lgbm] trial  1 COMPLETE AUPRC=0.0345 melhor=0.7723
+  [lgbm] trial  2 COMPLETE AUPRC=0.7693 melhor=0.7723
+  [lgbm] trial  3 COMPLETE AUPRC=0.4054 melhor=0.7723
+  [lgbm] trial  4 COMPLETE AUPRC=0.6880 melhor=0.7723
+  [lgbm] trial  5 PRUNED   AUPRC=0.6335 melhor=0.7723
+  [lgbm] trial  6 PRUNED   AUPRC=0.7952 melhor=0.7723
+  [lgbm] trial  7 PRUNED   AUPRC=0.8173 melhor=0.7723
+  [lgbm] trial  8 PRUNED   AUPRC=0.1021 melhor=0.7723
+  [lgbm] trial  9 COMPLETE AUPRC=0.5310 melhor=0.7723
+  [lgbm] trial 10 PRUNED   AUPRC=0.7820 melhor=0.7723
+  [lgbm] trial 11 COMPLETE AUPRC=0.7932 melhor=0.7932
+  [lgbm] trial 12 COMPLETE AUPRC=0.7894 melhor=0.7932
+  [lgbm] trial 13 PRUNED   AUPRC=0.8168 melhor=0.7932
+  [lgbm] trial 14 PRUNED   AUPRC=0.8197 melhor=0.7932
+  [lgbm] trial 15 COMPLETE AUPRC=0.7723 melhor=0.7932
+  [lgbm] trial 16 PRUNED   AUPRC=0.8266 melhor=0.7932
+  [lgbm] trial 17 PRUNED   AUPRC=0.8415 melhor=0.7932
+  [lgbm] trial 18 PRUNED   AUPRC=0.8438 melhor=0.7932
+  [lgbm] trial 19 COMPLETE AUPRC=0.7887 melhor=0.7932
+  [lgbm] trial 20 COMPLETE AUPRC=0.7469 melhor=0.7932
+  [lgbm] trial 21 PRUNED   AUPRC=0.8484 melhor=0.7932
+  [lgbm] trial 22 PRUNED   AUPRC=0.8479 melhor=0.7932
+  [lgbm] trial 23 PRUNED   AUPRC=0.8483 melhor=0.7932
+  [lgbm] trial 24 COMPLETE AUPRC=0.7924 melhor=0.7932
+   lgbm: AUPRC CV=0.7932 em 25 trials (246s)
+== com_scores / rf
+  [rf] trial  0 COMPLETE AUPRC=0.7656 melhor=0.7656
+  [rf] trial  1 COMPLETE AUPRC=0.7628 melhor=0.7656
+  [rf] trial  2 COMPLETE AUPRC=0.7590 melhor=0.7656
+  [rf] trial  3 COMPLETE AUPRC=0.7637 melhor=0.7656
+  [rf] trial  4 COMPLETE AUPRC=0.7662 melhor=0.7662
+  [rf] trial  5 PRUNED   AUPRC=0.8296 melhor=0.7662
+  [rf] trial  6 COMPLETE AUPRC=0.7712 melhor=0.7712
+  [rf] trial  7 COMPLETE AUPRC=0.7735 melhor=0.7735
+  [rf] trial  8 PRUNED   AUPRC=0.8431 melhor=0.7735
+  [rf] trial  9 PRUNED   AUPRC=0.8245 melhor=0.7735
+  [rf] trial 10 COMPLETE AUPRC=0.7657 melhor=0.7735
+  [rf] trial 11 COMPLETE AUPRC=0.7621 melhor=0.7735
+  [rf] trial 12 PRUNED   AUPRC=0.8263 melhor=0.7735
+  [rf] trial 13 COMPLETE AUPRC=0.7757 melhor=0.7757
+  [rf] trial 14 PRUNED   AUPRC=0.8220 melhor=0.7757
+  [rf] trial 15 COMPLETE AUPRC=0.7713 melhor=0.7757
+  [rf] trial 16 PRUNED   AUPRC=0.8470 melhor=0.7757
+  [rf] trial 17 COMPLETE AUPRC=0.7757 melhor=0.7757
+  [rf] trial 18 COMPLETE AUPRC=0.7704 melhor=0.7757
+   rf: AUPRC CV=0.7757 em 19 trials (932s)
+== sem_scores / lgbm
+  [lgbm] trial  0 COMPLETE AUPRC=0.7528 melhor=0.7528
+  [lgbm] trial  1 COMPLETE AUPRC=0.0855 melhor=0.7528
+  [lgbm] trial  2 COMPLETE AUPRC=0.7755 melhor=0.7755
+  [lgbm] trial  3 COMPLETE AUPRC=0.4046 melhor=0.7755
+  [lgbm] trial  4 COMPLETE AUPRC=0.7105 melhor=0.7755
+  [lgbm] trial  5 PRUNED   AUPRC=0.7576 melhor=0.7755
+  [lgbm] trial  6 COMPLETE AUPRC=0.7205 melhor=0.7755
+  [lgbm] trial  7 PRUNED   AUPRC=0.7958 melhor=0.7755
+  [lgbm] trial  8 PRUNED   AUPRC=0.6958 melhor=0.7755
+  [lgbm] trial  9 COMPLETE AUPRC=0.5086 melhor=0.7755
+  [lgbm] trial 10 COMPLETE AUPRC=0.7669 melhor=0.7755
+  [lgbm] trial 11 COMPLETE AUPRC=0.7551 melhor=0.7755
+  [lgbm] trial 12 COMPLETE AUPRC=0.7438 melhor=0.7755
+   lgbm: AUPRC CV=0.7755 em 13 trials (911s)
