@@ -1,0 +1,17 @@
+# Declaração de Uso de Inteligência Artificial
+
+Anexo obrigatório do projeto (ver [enunciado](enunciado.md), seção 2). Registra todos os prompts usados, as respostas obtidas e como afetaram o código e o texto.
+
+O registro da fase de planejamento (prompts 1 a 6, Claude no modo Cowork) está na seção 7 da [proposta](proposta.md#7-registro-inicial-de-uso-de-ia).
+
+## Fase de execução
+
+| # | Data | Ferramenta | Prompt utilizado | Como a resposta influenciou o projeto? |
+|---|---|---|---|---|
+| 7 | 01/12/2026 | Claude Code (Anthropic), extensão do VS Code | “cria pra mim um repositorio do artigo cientifico de Machine learning 2, privado, vou compartilhar com o henrique bouwman” | Criação deste repositório privado no GitHub. |
+| 8 | 01/12/2026 | Claude Code (Anthropic) | “ja coloqe a seguinte documentaçao, transformando em markdown(obs: a parte 4 eh uma tabela): [texto do enunciado]” | Conversão do enunciado para [`enunciado.md`](enunciado.md). |
+| 9 | 01/12/2026 | Claude Code (Anthropic) | “Adicione esta documentação, essa eh a proposta do projeto e temos que seguir ele e o enunciado” / “adicione ao repo em markdown” | Conversão da proposta (PDF) para [`proposta.md`](proposta.md). A Figura 1 foi redesenhada em Mermaid. |
+| 10 | 01/12/2026 | Claude Code (Anthropic) | “como começar a fazer esse projeto e artigo cientifico?” | A IA sugeriu a ordem de execução (protocolo e baselines antes da proposta), a estrutura de pastas e a divisão de trabalho. A dupla adotou o plano registrado em [`plano.md`](plano.md). |
+| 11 | 01/12/2026 | Claude Code (Anthropic) | “beleza, coloque esse passo a passo no repo, tambem crie o esqueleto do repositorio” | Criação de `docs/plano.md`, da estrutura `src/`, `tests/`, `notebooks/`, `artigo/`, de `requirements.txt` e da implementação e teste de `src/split.py` (divisão cronológica 70/15/15). |
+
+<!-- Adicionar uma linha por prompt. Na última coluna, justificar o que foi aceito, alterado ou descartado. -->
