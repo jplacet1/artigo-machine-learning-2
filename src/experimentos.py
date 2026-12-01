@@ -105,7 +105,7 @@ def _carregar_preds():
     y = np.load(PREDS / "y_teste.npy")
     preds = {}
     for c in CONFIGS:
-        arqs = sorted(PREDS.glob(f"{c}_s*.npz"))
+        arqs = sorted(PREDS.glob(f"{c}_s[0-9]*.npz"))
         if arqs:
             dados = [np.load(a) for a in arqs]
             preds[c] = {"p": [d["p_teste"] for d in dados], "lim": [float(d["limiar"]) for d in dados]}

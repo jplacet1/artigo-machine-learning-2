@@ -16,17 +16,12 @@ Dupla: Henrique Valença Bouwman e João Pedro Lins Lacet Dias (CESAR School). A
 3. Não mude o protocolo (divisão cronológica 70/15/15 em `data/splits.npz`, pré-processamento só no treino). Qualquer desvio novo vai para `docs/decisoes.md`.
 4. Rode uma coisa pesada de cada vez: processos paralelos disputam a CPU e o LightGBM fica até 100x mais lento.
 
-## Estado em 01/12/2026, 18h30
+## Estado em 01/12/2026, 19h20
 
-- Otimização (Optuna) concluída: `results/params.json`.
-- Etapa final **retomada no PC do laboratório às 18h35** (faz push a cada 10 min e ao terminar, com `results/resultados.md`). Antes de rodar qualquer coisa em outra máquina, dê `git pull` e veja se chegaram commits "results: sincronização automática" nos últimos 15 min: se sim, o laboratório ainda está rodando e você não deve rodar a etapa final. Estado quando foi retomada: 6 configurações × 5 sementes (42–46), predições em `results/preds/<config>_s<semente>.npz`:
-  - semente 42: completa (6/6);
-  - semente 43: faltam `shanaa` e `khalid`;
-  - sementes 44, 45 e 46: faltam todas.
-  - Cada semente leva ~23 min em CPU de 12 núcleos. Depois das sementes, a mesma etapa roda o cenário com vazamento (`results/vazamento.json`, ~10 min).
-- **Próximo passo:** rodar a etapa final (item 1 abaixo); ela pula o que já existe.
-- Log das sementes já rodadas: `results/log_final.txt`.
-- Prévia (sementes 42–43): todos os modelos entre 0,75 e 0,77 de AUPRC no teste. A proposta não superou a ablação nem os baselines; a hipótese provavelmente não se confirma.
+- **Experimentos concluídos.** 6 configurações × 5 sementes (42–46) e cenário com vazamento. Tudo em `results/`; o relatório está em `results/resultados.md` (tabelas) e `results/curvas_pr.png`.
+- **Não é preciso rodar mais nada pesado.** Pule os itens 1 e 2 abaixo e vá direto ao item 3 (fechar o artigo). Só rode o setup se quiser reproduzir algo.
+- Resultado: **a hipótese não se confirmou.** Proposta: AUPRC 0,761 ± 0,003 e MCC 0,819 ± 0,012. Diferença para a ablação sem scores: ΔAUPRC −0,003 [−0,010; +0,002], ΔMCC +0,001 [−0,008; +0,012], ambos com IC contendo zero. O melhor modelo foi o baseline de Shanaa e Abdallah (AUPRC 0,777, MCC 0,844); a proposta ficou significativamente abaixo dele em MCC. A proposta é significativamente melhor que a própria variante com SMOTE em MCC (+0,057).
+- Vazamento: com divisão aleatória e SMOTE antes, Khalid chega a AUPRC 1,000 e MCC 0,985, e o XGBoost a AUPRC 1,000 e MCC 1,000. No protocolo temporal, o mesmo XGBoost tem AUPRC 0,766 e MCC 0,799. Esse contraste é o achado mais forte do trabalho.
 
 ## Como continuar em outra máquina
 
