@@ -26,3 +26,12 @@
    sem_scores      AUPRC=0.7578 MCC=0.8330
    proposta_smote  AUPRC=0.7601 MCC=0.7804
    zuberi          AUPRC=0.7623 MCC=0.7689
+   shanaa          AUPRC=0.7776 MCC=0.8322
+/home/j1/Documentos/projetos/artigo-machine-learning-2/.venv/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+   khalid          AUPRC=0.7485 MCC=0.7672
+== semente 45: scores de anomalia
+   proposta        AUPRC=0.7580 MCC=0.8228
+   sem_scores      AUPRC=0.7594 MCC=0.8129
+   proposta_smote  AUPRC=0.7643 MCC=0.7672
+   zuberi          AUPRC=0.7703 MCC=0.7915
