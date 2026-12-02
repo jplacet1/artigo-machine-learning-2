@@ -1,0 +1,57 @@
+== drift (PSI, KS, JS) nos atributos SHAP
+   atributos SHAP: V14, V4, V12, V10, V3, V11, V8, Amount, V21, Hour_sin, V5, V17, V24, V19, Time
+== semente 42: scores de anomalia
+   proposta        AUPRC=0.7656 MCC=0.7497
+   sem_scores      AUPRC=0.7651 MCC=0.7972
+   proposta_smote  AUPRC=0.7648 MCC=0.7733
+   zuberi          AUPRC=0.7722 MCC=0.7846
+   shanaa          AUPRC=0.7768 MCC=0.8330
+   khalid          AUPRC=0.7266 MCC=0.6919
+== semente 43: scores de anomalia
+   proposta        AUPRC=0.7647 MCC=0.8097
+   sem_scores      AUPRC=0.7683 MCC=0.8129
+   proposta_smote  AUPRC=0.7590 MCC=0.7525
+   zuberi          AUPRC=0.7715 MCC=0.7733
+   shanaa          AUPRC=0.7759 MCC=0.8550
+   khalid          AUPRC=0.7256 MCC=0.7279
+== semente 44: scores de anomalia
+   proposta        AUPRC=0.7664 MCC=0.7942
+   sem_scores      AUPRC=0.7700 MCC=0.8060
+   proposta_smote  AUPRC=0.7679 MCC=0.7723
+   zuberi          AUPRC=0.7658 MCC=0.7992
+   shanaa          AUPRC=0.7776 MCC=0.8322
+   khalid          AUPRC=0.7310 MCC=0.7358
+== semente 45: scores de anomalia
+   proposta        AUPRC=0.7584 MCC=0.8214
+   sem_scores      AUPRC=0.7676 MCC=0.8034
+   proposta_smote  AUPRC=0.7662 MCC=0.7723
+   zuberi          AUPRC=0.7823 MCC=0.8206
+   shanaa          AUPRC=0.7805 MCC=0.8322
+   khalid          AUPRC=0.7349 MCC=0.7523
+== semente 46: scores de anomalia
+   proposta        AUPRC=0.7590 MCC=0.8111
+   sem_scores      AUPRC=0.7661 MCC=0.7915
+   proposta_smote  AUPRC=0.7655 MCC=0.7570
+   zuberi          AUPRC=0.7746 MCC=0.7891
+   shanaa          AUPRC=0.7771 MCC=0.8550
+   khalid          AUPRC=0.7315 MCC=0.7992
+== cenário com vazamento, semente 42
+   khalid_vazado   AUPRC=0.9998 MCC=0.9853
+   xgb_vazado      AUPRC=1.0000 MCC=0.9994
+   xgb_temporal    AUPRC=0.7705 MCC=0.8129
+== cenário com vazamento, semente 43
+   khalid_vazado   AUPRC=0.9995 MCC=0.9888
+   xgb_vazado      AUPRC=1.0000 MCC=0.9996
+   xgb_temporal    AUPRC=0.7723 MCC=0.8011
+== cenário com vazamento, semente 44
+   khalid_vazado   AUPRC=0.9990 MCC=0.9832
+   xgb_vazado      AUPRC=1.0000 MCC=0.9995
+   xgb_temporal    AUPRC=0.7721 MCC=0.8060
+== cenário com vazamento, semente 45
+   khalid_vazado   AUPRC=0.9996 MCC=0.9858
+   xgb_vazado      AUPRC=1.0000 MCC=0.9995
+   xgb_temporal    AUPRC=0.7706 MCC=0.7992
+== cenário com vazamento, semente 46
+   khalid_vazado   AUPRC=0.9997 MCC=0.9848
+   xgb_vazado      AUPRC=1.0000 MCC=0.9997
+   xgb_temporal    AUPRC=0.7675 MCC=0.8202

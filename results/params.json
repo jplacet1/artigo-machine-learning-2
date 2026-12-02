@@ -1,0 +1,87 @@
+{
+  "detectores": {
+    "if_n_estimators": 308,
+    "if_max_samples": 3066,
+    "if_max_features": 0.6873247409630076,
+    "_if_cv_auprc": 0.2742233572187872,
+    "_if_trials": 100,
+    "ae_h1": 12,
+    "ae_h2": 6,
+    "ae_epocas": 14,
+    "ae_lr": 0.0039781751000764675,
+    "_ae_cv_auprc": 0.2661177930063671,
+    "_ae_trials": 100
+  },
+  "sem_scores": {
+    "xgb": {
+      "peso": 11.097469071132933,
+      "n_estimators": 596,
+      "max_depth": 8,
+      "learning_rate": 0.03567806058793887,
+      "subsample": 0.9869188654937575,
+      "colsample_bytree": 0.5018998952681991,
+      "min_child_weight": 2.72279508718743
+    },
+    "_xgb_cv_auprc": 0.8001512127425336,
+    "_xgb_trials": 100,
+    "lgbm": {
+      "peso": 1.91727049481022,
+      "n_estimators": 551,
+      "num_leaves": 12,
+      "learning_rate": 0.02863043404585082,
+      "subsample": 0.7440390539142879,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.5249621166795772,
+      "min_child_samples": 11,
+      "reg_lambda": 3.866291382684495
+    },
+    "_lgbm_cv_auprc": 0.8028685892438162,
+    "_lgbm_trials": 100,
+    "rf": {
+      "peso": 33.054704862296546,
+      "n_estimators": 190,
+      "max_depth": 20,
+      "min_samples_leaf": 19,
+      "max_features": 0.18831139796153795,
+      "max_samples": 0.5
+    },
+    "_rf_cv_auprc": 0.7834092298056679,
+    "_rf_trials": 100
+  },
+  "com_scores": {
+    "xgb": {
+      "peso": 2.21337974474199,
+      "n_estimators": 561,
+      "max_depth": 4,
+      "learning_rate": 0.03593555183294965,
+      "subsample": 0.5446920051702939,
+      "colsample_bytree": 0.5010012299657066,
+      "min_child_weight": 4.6529052693138055
+    },
+    "_xgb_cv_auprc": 0.7985813623849396,
+    "_xgb_trials": 100,
+    "lgbm": {
+      "peso": 1.7113259575065716,
+      "n_estimators": 514,
+      "num_leaves": 73,
+      "learning_rate": 0.1091229048112394,
+      "subsample": 0.74122925926921,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.5256118190016512,
+      "min_child_samples": 31,
+      "reg_lambda": 3.6463549676453044
+    },
+    "_lgbm_cv_auprc": 0.8027530576607672,
+    "_lgbm_trials": 100,
+    "rf": {
+      "peso": 210.85243454168327,
+      "n_estimators": 191,
+      "max_depth": 11,
+      "min_samples_leaf": 17,
+      "max_features": 0.2653587884604056,
+      "max_samples": 0.5
+    },
+    "_rf_cv_auprc": 0.7802059189151765,
+    "_rf_trials": 100
+  }
+}
