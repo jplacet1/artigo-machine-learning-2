@@ -56,3 +56,28 @@ Reproduz o protocolo criticado por Hayat e Magnier (2025): pré-processamento e 
 | McNemar na semente 42 (exato quando há menos de 25 discordâncias) | Precisa de um par de vetores de predição; usamos a primeira semente. |
 | Hipótese confirmada se o IC 95% da diferença não contém zero | Critério da proposta. |
 | Otimização com 1 semente (42); só o treino final usa 5 | Prazo. |
+
+## Rodada 2 (registrada em 01/12/2026, antes de rodar)
+
+A rodada 1 tinha cortes por prazo (listados acima como **Desvio**). A dupla decidiu refazer os experimentos para seguir a proposta sem esses cortes. O motivo é cumprir a proposta, não melhorar os números: o teste da rodada 1 já tinha sido visto, e a hipótese não se confirmou. Por isso:
+
+- a configuração abaixo foi fixada **antes** de rodar, e o resultado da rodada 2 é o resultado principal do artigo, seja ele melhor ou pior;
+- os resultados da rodada 1 ficam em `results/rodada1/`, e o artigo cita que ela existiu e o que mudou;
+- a divisão é a mesma (o vetor de rótulos do teste é idêntico ao da rodada 1).
+
+| Mudança | Rodada 1 | Rodada 2 | Por quê |
+|---|---|---|---|
+| Otimização dos detectores | Hiperparâmetros fixos | Optuna (TPE, 100 trials), TimeSeriesSplit de 5 folds no treino. Objetivo: AUPRC do próprio score de anomalia (detector ajustado nas legítimas do passado e avaliado como detector de fraude no bloco seguinte). Isolation Forest e autoencoder otimizados separadamente | A proposta pede a otimização dos detectores. Otimizar pelo próprio score custa ~30 s por trial; otimizar pela AUPRC do ensemble custaria ~10× mais. |
+| Espaço dos detectores | — | IF: n_estimators 100–500, max_samples 64–4096, max_features 0,5–1. AE: camadas d→h1→h2→h1→d com h1 12–28, h2 2–10, 10–50 épocas, lr 1e-4–1e-2 | Mantém a rede densa simétrica da proposta. |
+| Trials do ensemble | 25, com limite de 15 min por modelo (o LightGBM parou em 13) | 100, sem limite de tempo | A proposta não fixa número; 100 sem corte por tempo deixa todos os modelos com a mesma busca. |
+| Blocos internos do stacking | 3 | 5 | Mesmo número de folds do TimeSeriesSplit da otimização. |
+| Khalid et al. (2024), protocolo temporal | Legítimas subamostradas (20× as fraudes) antes do SMOTE | SMOTE no treino inteiro, sem subamostragem (~398 mil linhas; ~1 h por semente) | Fiel ao melhor resultado relatado pelo artigo (SMOTE). |
+| Cenário com vazamento | 1 semente | 5 sementes (42–46), média ± desvio | A proposta pede 5 sementes por configuração. O Khalid vazado mantém a subamostragem (variante com undersampling que o próprio artigo testa); sem ela seriam ~8 h a mais. Por isso o contraste vazado × temporal mais limpo é o do XGBoost. |
+| Zuberi et al. (2026) | Soft voting de RF, XGBoost e LightGBM com SMOTE, sem seleção por SHAP e sem análise de drift | Reproduz o E1 Soft Voting do artigo (melhor MCC, 0,806): 33 atributos (V1–V28, Time, Amount, seno e cosseno da hora inteira, log(1+Amount)); StandardScaler; os 15 atributos de maior média \|SHAP\| no treino; SMOTE 1:1; soft voting de regressão logística L2 (C=0,001), MLP 64-32 (α=0,01, lr=0,005), MLP 128-64-32 (α=1e-4, lr=0,001), XGBoost (200 árvores, profundidade 6, lr 0,1) e LightGBM (100 árvores, profundidade 6, lr 0,1). Tudo ajustado só no treino (`src/baselines.py`) | Fidelidade ao baseline, a partir do texto do artigo (Seções de metodologia e Tabela 2). |
+| Análise de drift | Não havia | PSI (10 decis do treino, ε=1e-4), KS de duas amostras com Bonferroni (α=0,05/15) e Jensen–Shannon (nats) nos 15 atributos SHAP, treino→validação e treino→teste, e teste z de duas proporções da prevalência (`src/drift.py`, `results/drift.csv`) | Mesmo protocolo de Zuberi et al. (2026). Não usa nenhum modelo, só as distribuições. |
+
+Diferenças que restam no Zuberi, porque o artigo não especifica ou porque mantemos o protocolo comum: (1) o *surrogate* de gradient boosting da seleção SHAP é um XGBoost com os hiperparâmetros da Tabela 2 do artigo, já que os dele não são informados; (2) as MLPs usam o *early stopping* do scikit-learn, com 10% do treino reamostrado como validação interna, porque o artigo diz só "early stopping on validation loss"; (3) o limiar é escolhido na validação pelo MCC, como em todos os modelos deste trabalho, e não pelo F2 como no artigo.
+
+Continuam iguais: espaço de busca dos modelos de árvore (o do Random Forest limitado a `max_samples=0.5` e `max_features ≤ 0,5`; a proposta não fixa o espaço), otimização com a semente 42 e treino final com 5 sementes, limiar escolhido na validação pelo MCC.
+
+**Ambiente:** Windows 11, Ryzen 5 5600X (12 threads), 16 GB, sem GPU utilizável (Radeon RX 6600: XGBoost e PyTorch só aceleram em CUDA, e o LightGBM instalado não tem suporte a GPU). Tempos medidos só com dados de treino: detector completo 9 s; trial de 5 folds com os parâmetros da rodada 1: XGBoost 9 s, LightGBM 5 s, Random Forest 47 s.

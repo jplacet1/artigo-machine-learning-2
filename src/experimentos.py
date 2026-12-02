@@ -10,12 +10,12 @@ from sklearn.preprocessing import StandardScaler
 from imblearn.over_sampling import SMOTE
 from imblearn.under_sampling import RandomUnderSampler
 
-from src import baselines
+from src import baselines, drift
 from src.anomaly import aumentar
 from src.evaluate import bootstrap_pareado, limiar_otimo, metricas, teste_mcnemar
 from src.features import Preprocessador, carregar
 from src.models import criar_modelo, criar_stacking
-from src.run import PARAMS, RESULTS, SEED_BASE, dados_base
+from src.run import PARAMS, RESULTS, SEED_BASE, dados_base, params_detectores
 
 PREDS = RESULTS / "preds"
 CONFIGS = {
@@ -28,8 +28,8 @@ CONFIGS = {
 }
 
 
-def _rodar(nome, base, aug, params, seed):
-    """Treina no treino e devolve (p_val, p_teste)."""
+def _rodar(nome, base, aug, zub, params, seed):
+    """Treina no treino e devolve (p_val, p_teste). `zub` é a matriz de 33 atributos de Zuberi."""
     if nome == "shanaa":
         p_val, p_teste, _ = baselines.shanaa(base, aug, seed)
         return p_val, p_teste
@@ -39,6 +39,8 @@ def _rodar(nome, base, aug, params, seed):
         dados, m = base, criar_stacking(params["sem_scores"], seed)
     elif nome == "proposta_smote":
         dados, m = aug, criar_stacking(params["com_scores"], seed, smote=True)
+    elif nome == "zuberi":
+        dados, m = zub, baselines.zuberi(seed)
     else:
         dados, m = base, getattr(baselines, nome)(seed)
     m.fit(*dados["treino"])
@@ -49,27 +51,52 @@ def etapa_final(n_seeds: int):
     PREDS.mkdir(parents=True, exist_ok=True)
     params = json.loads(PARAMS.read_text())
     base = dados_base()
+    zub = baselines.matriz_zuberi(*carregar())
     np.save(PREDS / "y_teste.npy", base["teste"][1])
+    if not (RESULTS / "drift.csv").exists():
+        etapa_drift(zub)
     for seed in range(SEED_BASE, SEED_BASE + n_seeds):
         pendentes = [c for c in CONFIGS if not (PREDS / f"{c}_s{seed}.npz").exists()]
         if not pendentes:
             continue
         print(f"== semente {seed}: scores de anomalia", flush=True)
-        aug = aumentar(base, seed)
+        aug = aumentar(base, seed, params_detectores(params))
         for nome in pendentes:
-            p_val, p_teste = _rodar(nome, base, aug, params, seed)
+            p_val, p_teste = _rodar(nome, base, aug, zub, params, seed)
             lim = limiar_otimo(base["validacao"][1], p_val)
             np.savez(PREDS / f"{nome}_s{seed}.npz", p_teste=p_teste, limiar=lim)
             r = metricas(base["teste"][1], p_teste, lim)
             print(f"   {nome:15s} AUPRC={r['AUPRC']:.4f} MCC={r['MCC']:.4f}", flush=True)
     if not (RESULTS / "vazamento.json").exists():
-        etapa_vazamento(params)
+        etapa_vazamento(params, n_seeds)
 
 
-def etapa_vazamento(params):
+def etapa_drift(zub):
+    """Drift entre as divisões nos 15 atributos SHAP de Zuberi (seleção ajustada no treino, semente 42)."""
+    print("== drift (PSI, KS, JS) nos atributos SHAP", flush=True)
+    Xtr, ytr = zub["treino"]
+    sc = StandardScaler().fit(Xtr)
+    sel = baselines.SelecaoSHAP(15, SEED_BASE).fit(sc.transform(Xtr), ytr)
+    nomes = [baselines.COLS_ZUBERI[i] for i in sel.idx_]
+    X = {k: sel.transform(sc.transform(zub[k][0])) for k in zub}
+    tab = drift.tabela_drift(X["treino"], {"validacao": X["validacao"], "teste": X["teste"]}, nomes)
+    tab.to_csv(RESULTS / "drift.csv", index=False)
+    drift.prevalencia({k: zub[k][1] for k in zub}).to_csv(RESULTS / "prevalencia.csv", index=False)
+    print(f"   atributos SHAP: {', '.join(nomes)}", flush=True)
+
+
+def etapa_vazamento(params, n_seeds: int):
     """Objetivo secundário: o mesmo modelo avaliado com protocolo vazado e com protocolo temporal."""
-    print("== cenário com vazamento", flush=True)
-    seed = SEED_BASE
+    out = {}
+    for seed in range(SEED_BASE, SEED_BASE + n_seeds):
+        print(f"== cenário com vazamento, semente {seed}", flush=True)
+        for k, v in _vazamento_semente(params, seed).items():
+            out.setdefault(k, []).append(v)
+            print(f"   {k:15s} AUPRC={v['AUPRC']:.4f} MCC={v['MCC']:.4f}", flush=True)
+    (RESULTS / "vazamento.json").write_text(json.dumps(out, indent=2))
+
+
+def _vazamento_semente(params, seed):
     df, idx = carregar()
     out = {}
 
@@ -95,10 +122,7 @@ def etapa_vazamento(params):
     m = criar_modelo("xgb", p_xgb, seed).fit(Xs, ys)
     lim = limiar_otimo(base["validacao"][1], m.predict_proba(base["validacao"][0])[:, 1])
     out["xgb_temporal"] = metricas(base["teste"][1], m.predict_proba(base["teste"][0])[:, 1], lim)
-
-    (RESULTS / "vazamento.json").write_text(json.dumps(out, indent=2))
-    for k, v in out.items():
-        print(f"   {k:15s} AUPRC={v['AUPRC']:.4f} MCC={v['MCC']:.4f}", flush=True)
+    return out
 
 
 def _carregar_preds():
@@ -150,13 +174,33 @@ def etapa_report():
         vaz = json.loads((RESULTS / "vazamento.json").read_text())
         if "khalid" in preds:
             k = preds["khalid"]
-            vaz["khalid_temporal"] = metricas(y, k["p"][0], k["lim"][0])
+            vaz["khalid_temporal"] = [metricas(y, p, l) for p, l in zip(k["p"], k["lim"])]
         nomes = {"khalid_vazado": "Khalid — split aleatório, SMOTE antes", "khalid_temporal": "Khalid — protocolo temporal",
                  "xgb_vazado": "XGBoost — split aleatório, SMOTE antes", "xgb_temporal": "XGBoost — protocolo temporal"}
-        dv = pd.DataFrame([{"Cenário": nomes[k], **{m: f"{v:.3f}" for m, v in vaz[k].items()}}
-                           for k in nomes if k in vaz])
+        linhas_v = []
+        for k in nomes:
+            if k in vaz:
+                mv = pd.DataFrame(vaz[k])
+                linhas_v.append({"Cenário": nomes[k], "n_sementes": len(mv),
+                                 **{m: f"{mv[m].mean():.3f} ± {mv[m].std(ddof=1) if len(mv) > 1 else 0:.3f}" for m in mv}})
+        dv = pd.DataFrame(linhas_v)
         dv.to_csv(RESULTS / "vazamento.csv", index=False)
-        md_vaz = "\n## Efeito do vazamento (semente 42)\n\n" + dv.to_markdown(index=False) + "\n"
+        md_vaz = "\n## Efeito do vazamento (média ± desvio entre sementes)\n\n" + dv.to_markdown(index=False) + "\n"
+
+    # Drift entre as divisões (Zuberi et al., 2026)
+    md_drift = ""
+    if (RESULTS / "drift.csv").exists():
+        d = pd.read_csv(RESULTS / "drift.csv")
+        resumo = d.groupby("Comparação").agg(**{
+            "PSI médio": ("PSI", "mean"), "PSI máx.": ("PSI", "max"),
+            "PSI moderada": ("Faixa PSI", lambda s: int((s == "moderada").sum())),
+            "PSI grande": ("Faixa PSI", lambda s: int((s == "grande").sum())),
+            "KS rejeita (Bonferroni)": ("Rejeita H0 (Bonferroni)", "sum"),
+            "JS médio (nats)": ("JS (nats)", "mean")}).reset_index()
+        prev = pd.read_csv(RESULTS / "prevalencia.csv")
+        md_drift = ("\n## Drift entre as divisões (15 atributos SHAP; detalhe por atributo em drift.csv)\n\n"
+                    + resumo.to_markdown(index=False, floatfmt=".3f") + "\n\n"
+                    + prev.to_markdown(index=False, floatfmt=".4g") + "\n")
 
     # 4. Curvas Precisão–Recall (primeira semente)
     import matplotlib
@@ -178,7 +222,7 @@ def etapa_report():
           f"{len(y)} transações, {int(y.sum())} fraudes.\n\n## Métricas no teste (média ± desvio entre sementes)\n\n"
           + tabela.to_markdown(index=False)
           + "\n\n## Proposta vs. alternativas (bootstrap pareado, 1000 reamostragens; McNemar na semente 42)\n\n"
-          + comparacoes.to_markdown(index=False) + "\n" + md_vaz
+          + comparacoes.to_markdown(index=False) + "\n" + md_vaz + md_drift
           + "\n![Curvas PR](curvas_pr.png)\n")
-    (RESULTS / "resultados.md").write_text(md)
+    (RESULTS / "resultados.md").write_text(md, encoding="utf-8")
     print(md)

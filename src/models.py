@@ -37,7 +37,7 @@ def _logit(P):
 
 
 class StackingTemporal:
-    def __init__(self, bases: dict, n_splits=3, smote=False, seed=42):
+    def __init__(self, bases: dict, n_splits=5, smote=False, seed=42):
         self.bases = bases
         self.n_splits = n_splits
         self.smote = smote

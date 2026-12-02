@@ -16,12 +16,13 @@ Dupla: Henrique Valença Bouwman e João Pedro Lins Lacet Dias (CESAR School). A
 3. Não mude o protocolo (divisão cronológica 70/15/15 em `data/splits.npz`, pré-processamento só no treino). Qualquer desvio novo vai para `docs/decisoes.md`.
 4. Rode uma coisa pesada de cada vez: processos paralelos disputam a CPU e o LightGBM fica até 100x mais lento.
 
-## Estado em 01/12/2026, 19h20
+## Estado em 01/12/2026, noite: rodada 2 em execução
 
-- **Experimentos concluídos.** 6 configurações × 5 sementes (42–46) e cenário com vazamento. Tudo em `results/`; o relatório está em `results/resultados.md` (tabelas) e `results/curvas_pr.png`.
-- **Não é preciso rodar mais nada pesado.** Só rode o setup se quiser reproduzir algo.
-- **Artigo preenchido** (sem `\todo`). Falta: a dupla revisar o texto, compilar no Overleaf (template "SBC Conferences") e conferir o limite de páginas do enunciado.
-- Resultado: **a hipótese não se confirmou.** Proposta: AUPRC 0,761 ± 0,003 e MCC 0,819 ± 0,012. Diferença para a ablação sem scores: ΔAUPRC −0,003 [−0,010; +0,002], ΔMCC +0,001 [−0,008; +0,012], ambos com IC contendo zero. O melhor modelo foi o baseline de Shanaa e Abdallah (AUPRC 0,777, MCC 0,844); a proposta ficou significativamente abaixo dele em MCC. A proposta é significativamente melhor que a própria variante com SMOTE em MCC (+0,057).
+- **A dupla decidiu refazer os experimentos sem os cortes da rodada 1**, para seguir a proposta à risca. A configuração foi fixada antes de rodar, em `docs/decisoes.md` (seção "Rodada 2"). O resultado da rodada 2 é o principal do artigo, seja qual for.
+- Rodando no PC de casa (Windows, `.venv\Scripts\python.exe`): `python -m src.run tune` (detectores já otimizados; depois o ensemble, 100 trials) e, em seguida, `python -m src.run final --seeds 5` (7 configurações × 5 sementes, drift e vazamento com 5 sementes). Logs em `results/log_tune.txt` e `results/log_final.txt`. As etapas pulam o que já existe.
+- Depois: `python -m src.run report`, atualizar `artigo/main.tex` com os números da rodada 2 (e citar a rodada 1) e atualizar `docs/declaracao-ia.md`.
+- **Rodada 1** (abaixo) fica em `results/rodada1/`. O artigo atual ainda tem os números dela.
+- Resultado da rodada 1: **a hipótese não se confirmou.** Proposta: AUPRC 0,761 ± 0,003 e MCC 0,819 ± 0,012. Diferença para a ablação sem scores: ΔAUPRC −0,003 [−0,010; +0,002], ΔMCC +0,001 [−0,008; +0,012], ambos com IC contendo zero. O melhor modelo foi o baseline de Shanaa e Abdallah (AUPRC 0,777, MCC 0,844); a proposta ficou significativamente abaixo dele em MCC. A proposta é significativamente melhor que a própria variante com SMOTE em MCC (+0,057).
 - Vazamento: com divisão aleatória e SMOTE antes, Khalid chega a AUPRC 1,000 e MCC 0,985, e o XGBoost a AUPRC 1,000 e MCC 1,000. No protocolo temporal, o mesmo XGBoost tem AUPRC 0,766 e MCC 0,799. Esse contraste é o achado mais forte do trabalho.
 
 ## Como continuar em outra máquina

@@ -73,3 +73,49 @@ def tunar(nome, X, y, n_trials=25, seed=42, n_splits=5, timeout=None):
     # devolve também os parâmetros fixos (ex.: subsample_freq) que não são sugeridos
     melhores = espaco(optuna.trial.FixedTrial(study.best_params), nome, peso_max)
     return melhores, study.best_value, len(study.trials)
+
+
+def espaco_detector(trial: optuna.Trial, tipo: str) -> dict:
+    if tipo == "if":
+        return dict(
+            if_n_estimators=trial.suggest_int("if_n_estimators", 100, 500),
+            if_max_samples=trial.suggest_int("if_max_samples", 64, 4096, log=True),
+            if_max_features=trial.suggest_float("if_max_features", 0.5, 1.0),
+        )
+    h1 = trial.suggest_int("ae_h1", 12, 28)
+    return dict(
+        ae_h1=h1,
+        ae_h2=trial.suggest_int("ae_h2", 2, 10),
+        ae_epocas=trial.suggest_int("ae_epocas", 10, 50),
+        ae_lr=trial.suggest_float("ae_lr", 1e-4, 1e-2, log=True),
+    )
+
+
+def tunar_detector(tipo, X, y, n_trials=100, seed=42, n_splits=5):
+    """Detector ajustado nas legítimas do passado; seu score é avaliado como detector de fraude
+    (AUPRC) no bloco seguinte do TimeSeriesSplit. Não usa rótulos para treinar, só para avaliar."""
+    from sklearn.preprocessing import StandardScaler
+    from src.anomaly import ajustar_ae, ajustar_if, score_ae, score_if
+    ajustar, score = (ajustar_if, score_if) if tipo == "if" else (ajustar_ae, score_ae)
+
+    def objetivo(trial):
+        p = espaco_detector(trial, tipo)
+        scores = []
+        for i, (tr, va) in enumerate(TimeSeriesSplit(n_splits).split(X)):
+            legit = X[tr][y[tr] == 0]
+            sc = StandardScaler().fit(legit)
+            m = ajustar(sc.transform(legit), p, seed)
+            scores.append(average_precision_score(y[va], score(m, sc.transform(X[va]))))
+            trial.report(float(np.mean(scores)), i)
+            if trial.should_prune():
+                raise optuna.TrialPruned()
+        return float(np.mean(scores))
+
+    optuna.logging.set_verbosity(optuna.logging.WARNING)
+    study = optuna.create_study(direction="maximize", sampler=optuna.samplers.TPESampler(seed=seed),
+                                pruner=optuna.pruners.MedianPruner(n_startup_trials=5))
+    study.optimize(objetivo, n_trials=n_trials,
+                   callbacks=[lambda s, t: print(f"  [{tipo}] trial {t.number:2d} {t.state.name:8s} "
+                                                 f"AUPRC={t.value if t.value is not None else float('nan'):.4f} "
+                                                 f"melhor={s.best_value:.4f}", flush=True)])
+    return study.best_params, study.best_value, len(study.trials)
