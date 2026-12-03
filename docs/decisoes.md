@@ -81,3 +81,16 @@ Diferenças que restam no Zuberi, porque o artigo não especifica ou porque mant
 Continuam iguais: espaço de busca dos modelos de árvore (o do Random Forest limitado a `max_samples=0.5` e `max_features ≤ 0,5`; a proposta não fixa o espaço), otimização com a semente 42 e treino final com 5 sementes, limiar escolhido na validação pelo MCC.
 
 **Ambiente:** Windows 11, Ryzen 5 5600X (12 threads), 16 GB, sem GPU utilizável (Radeon RX 6600: XGBoost e PyTorch só aceleram em CUDA, e o LightGBM instalado não tem suporte a GPU). Tempos medidos só com dados de treino: detector completo 9 s; trial de 5 folds com os parâmetros da rodada 1: XGBoost 9 s, LightGBM 5 s, Random Forest 47 s.
+
+## Revisão do artigo (02/12/2026)
+
+Nenhum experimento foi refeito e nenhum número das tabelas principais mudou.
+
+| Decisão | Por quê |
+|---|---|
+| Artigo migrado do template SBC Conferences para o SBC Reviews 2025 (`artigo/sbcreviews-2025.cls`), com Resultados e Discussão em seções separadas | É o template indicado pelo professor (`Template_SBC_Reviews_2025`). |
+| `src/posthoc.py` (saída em `results/posthoc.md`): limiares da validação e falsos positivos por semente, McNemar em todas as sementes (valores nominais, exploratórios) e IC de ΔAUPRC e ΔMCC com Bonferroni para a família de dez comparações | Usa só as predições salvas e os limiares da validação. A dupla descartou a comparação com o limiar ideal no teste, que usaria os rótulos do teste para ajustar o limiar; a sensibilidade ao limiar entra no artigo como limitação. |
+| Texto do vazamento: o XGBoost vazado tem MCC e precisão de 0,9994 a 0,9997 (não 1,000), e a diferença para o protocolo temporal mistura vazamento, prevalência do teste (cerca de 50% contra 0,12%) e divisão aleatória | O experimento não separa os três fatores; o artigo passa a dizer isso. |
+| Removida a frase que atribuía a vantagem de Shanaa e Abdallah à fusão tardia dos scores | Os pesos da fusão não são salvos por `baselines.shanaa`, então a afirmação não pode ser verificada. |
+| `arquitetura.png`: retirado o texto "(uma vez)" da caixa de avaliação final | O teste foi usado nas duas rodadas. |
+| Conferido o artigo de Zuberi et al. (Tabelas 1 e 9, em nature.com): o top-15 original é V14, V4, V8, V12, Amount_log, Hour_sin, V10, V19, V13, V3, V25, V17, V28, V24 e V23, sem `Time` | A nossa seleção coincide em 10 de 15 e inclui `Time`, que é artefato da reimplementação (surrogate não especificado no artigo). O artigo passou a dizer isso e a registrar que os valores de drift deles (PSI 0,26 em Hour_sin, 0,08 em V3) são bem menores que os nossos, sem causa identificada. A seleção não foi alterada, para não ajustar o baseline depois de ver o teste. |
